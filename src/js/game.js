@@ -1,32 +1,32 @@
 import '../css/style.css'
-import { Actor, Engine, Vector, DisplayMode } from "excalibur"
+import { Engine, DisplayMode, ScrollPreventionMode, Vector } from 'excalibur'
 import { Resources, ResourceLoader } from './resources.js'
+import { TitleScene } from './titleScene.js'
+import { ForestScene } from './forestScene.js'
+import { GameOverScene } from './gameOverScene.js'
 
 export class Game extends Engine {
-
     constructor() {
-        super({ 
+        super({
             width: 1280,
             height: 720,
             maxFps: 60,
-            displayMode: DisplayMode.FitScreen
-         })
-        this.start(ResourceLoader).then(() => this.startGame())
-    }
+            displayMode: DisplayMode.FitScreen,
+            grabWindowFocus: true,
+            scrollPreventionMode: ScrollPreventionMode.Canvas,
+            physics: {
+                enabled: true,
+                gravity: new Vector(0, 1400)
+            }
+        })
 
-    startGame() {
-        console.log("start de game!")
-        const fish = new Actor()
-        fish.graphics.use(Resources.Fish.toSprite())
-        fish.pos = new Vector(500, 300)
-        fish.vel = new Vector(-10,0)
-        fish.events.on("exitviewport", (e) => this.fishLeft(e))
-        this.add(fish)
-    }
+        this.addScene('title', new TitleScene())
+        this.addScene('forest', new ForestScene())
+        this.addScene('gameover', new GameOverScene())
 
-    fishLeft(e) {
-        e.target.pos = new Vector(1350, 300)
+        this.start(ResourceLoader).then(() => this.goToScene('title'))
     }
 }
 
 new Game()
+

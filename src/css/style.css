@@ -1,7 +1,37 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: rgb(61, 61, 61);
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #125, #041018 65%);
     display: flex;
     justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#start-button {
+    position: fixed;
+    top: 78%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 32px;
+    font-size: 22px;
+    font-family: monospace;
+    font-weight: 700;
+    color: #08121d;
+    background: #b4ffd2;
+    border: 2px solid #7fd3a2;
+    border-radius: 14px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#start-button:hover {
+    background: #9ee1b8;
+}
+
+canvas {
+    border: 0;
+    max-width: 100%;
+    height: auto;
 }
